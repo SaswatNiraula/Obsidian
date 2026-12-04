@@ -15,6 +15,7 @@ namespace Obsidian.Core.Configuration
         public ProxyProtectionOptions Proxy { get; } = new ProxyProtectionOptions();
         public ConstantEncryptionOptions Constants { get; } = new ConstantEncryptionOptions();
         public CodeEncryptionOptions Code { get; } = new CodeEncryptionOptions();
+        public RenamingOptions Renaming { get; } = new RenamingOptions();
 
         public ICollection<string> EnabledProtections => _enabledProtections;
 

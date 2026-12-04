@@ -21,6 +21,12 @@ namespace Obsidian.CLI.Commands
         public List<string> ConstantExclusions { get; } = new List<string>();
         public bool EnableCode { get; set; }
         public List<string> CodeExclusions { get; } = new List<string>();
+        public bool EnableRenaming { get; set; }
+        public bool RenameAggressive { get; set; }
+        public bool RenameFlatten { get; set; }
+        public string RenameSeed { get; set; }
+        public string RenameMapPath { get; set; }
+        public List<string> RenameExclusions { get; } = new List<string>();
         public bool EnableProxy { get; set; }
         public int ProxyCoverage { get; set; } = 100;
         public bool ProxyUseDelegates { get; set; } = true;
@@ -138,6 +144,55 @@ namespace Obsidian.CLI.Commands
                         return result;
                     }
                     result.CodeExclusions.Add(value);
+                }
+                else if (string.Equals(arg, "--rename", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    result.EnableRenaming = true;
+                }
+                else if (string.Equals(arg, "--rename-aggressive", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    result.EnableRenaming = true;
+                    result.RenameAggressive = true;
+                }
+                else if (string.Equals(arg, "--rename-flatten", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    result.EnableRenaming = true;
+                    result.RenameFlatten = true;
+                }
+                else if (string.Equals(arg, "--rename-seed", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    if (!TryReadValue(args, ref i, arg, out string value, out string error))
+                    {
+                        result.Error = error;
+                        return result;
+                    }
+                    result.EnableRenaming = true;
+                    result.RenameSeed = value;
+                }
+                else if (string.Equals(arg, "--rename-map", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    if (!TryReadValue(args, ref i, arg, out string value, out string error))
+                    {
+                        result.Error = error;
+                        return result;
+                    }
+                    result.EnableRenaming = true;
+                    result.RenameMapPath = value;
+                }
+                else if (string.Equals(arg, "--rename-exclude", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    if (!TryReadValue(args, ref i, arg, out string value, out string error))
+                    {
+                        result.Error = error;
+                        return result;
+                    }
+                    result.RenameExclusions.Add(value);
                 }
                 else if (string.Equals(arg, "--proxy", StringComparison.OrdinalIgnoreCase))
                 {

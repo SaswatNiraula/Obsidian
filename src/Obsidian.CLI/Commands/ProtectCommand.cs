@@ -63,6 +63,34 @@ namespace Obsidian.CLI.Commands
                 config.EnableProtection("code");
             }
 
+            if (command.EnableRenaming)
+            {
+                config.Renaming.Enabled = true;
+                config.Renaming.Mode = command.RenameAggressive ? RenameMode.Aggressive : RenameMode.Conservative;
+                config.Renaming.FlattenNamespaces = command.RenameFlatten;
+                config.Renaming.Seed = command.RenameSeed;
+                config.Renaming.MappingOutputPath = command.RenameMapPath;
+
+                for (int i = 0; i < command.RenameExclusions.Count; i++)
+                {
+                    string exclusion = command.RenameExclusions[i];
+                    if (exclusion.IndexOf('*') >= 0 || exclusion.IndexOf('?') >= 0)
+                    {
+                        config.Renaming.ExcludedPatterns.Add(exclusion);
+                    }
+                    else
+                    {
+                        config.Renaming.ExcludedNamespaces.Add(exclusion);
+                        config.Renaming.ExcludedTypes.Add(exclusion);
+                        config.Renaming.ExcludedMethods.Add(exclusion);
+                        config.Renaming.ExcludedFields.Add(exclusion);
+                        config.Renaming.ExcludedProperties.Add(exclusion);
+                        config.Renaming.ExcludedEvents.Add(exclusion);
+                    }
+                }
+                config.EnableProtection("rename");
+            }
+
             if (command.EnableProxy)
             {
                 config.Proxy.Enabled = true;

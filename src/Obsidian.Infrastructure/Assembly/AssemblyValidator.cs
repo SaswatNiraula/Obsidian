@@ -96,6 +96,7 @@ namespace Obsidian.Infrastructure.Assembly
                     }
 
                     ValidateAllMethodBodies(reopened, runtimeTypeNames, forbiddenUserStrings, encryptedMethodTokens, errors);
+                    ValidateInModuleMemberRefs(reopened, errors);
                 }
             }
             catch (Exception ex)
@@ -226,6 +227,30 @@ namespace Obsidian.Infrastructure.Assembly
             }
 
             return map.TryGetValue(instr, out index);
+        }
+
+        private static void ValidateInModuleMemberRefs(ModuleDefMD module, List<string> errors)
+        {
+            foreach (MemberRef mr in module.GetMemberRefs())
+            {
+                if (mr.Class is ITypeDefOrRef classRef)
+                {
+                    TypeDef resolvedType = classRef.ResolveTypeDef();
+                    if (resolvedType == null || resolvedType.Module != module)
+                    {
+                        continue;
+                    }
+
+                    if (mr.IsMethodRef && mr.ResolveMethod() == null)
+                    {
+                        errors.Add("Unresolved in-module method reference: " + mr.FullName);
+                    }
+                    else if (mr.IsFieldRef && mr.ResolveField() == null)
+                    {
+                        errors.Add("Unresolved in-module field reference: " + mr.FullName);
+                    }
+                }
+            }
         }
     }
 }

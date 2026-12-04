@@ -16,7 +16,7 @@ namespace Obsidian.CLI.Console
         {
             PrintBanner();
             System.Console.WriteLine("Usage:");
-            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--code] [--overwrite] [--verbose]");
+            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--rename] [--code] [--overwrite] [--verbose]");
             System.Console.WriteLine("  Obsidian.exe inspect <input> [--verbose]");
             System.Console.WriteLine("  Obsidian.exe help");
             System.Console.WriteLine();
@@ -36,6 +36,12 @@ namespace Obsidian.CLI.Console
             System.Console.WriteLine("  --proxy-coverage <1-100>      Percentage of eligible call sites to proxy.");
             System.Console.WriteLine("  --proxy-no-delegates          Use direct proxies instead of cached delegates.");
             System.Console.WriteLine("  --proxy-exclude <name>        Exclude type or method name from proxy protection.");
+            System.Console.WriteLine("  --rename                      Enable metadata-aware symbol renaming (conservative).");
+            System.Console.WriteLine("  --rename-aggressive           Rename public APIs and enum literals (compatibility risk).");
+            System.Console.WriteLine("  --rename-flatten              Flatten eligible namespaces.");
+            System.Console.WriteLine("  --rename-seed <seed>          Use deterministic seeded identifier generation.");
+            System.Console.WriteLine("  --rename-map <path>           Write rename mapping JSON to external file.");
+            System.Console.WriteLine("  --rename-exclude <pattern>    Exclude symbol or wildcard pattern from renaming.");
             System.Console.WriteLine("  --code                        Enable PE-section method body encryption.");
             System.Console.WriteLine("  --code-exclude <name>         Exclude type or method name from code encryption.");
             System.Console.WriteLine("  --overwrite                   Allow overwriting the input file.");
@@ -43,7 +49,7 @@ namespace Obsidian.CLI.Console
             System.Console.WriteLine("  -h, --help                    Show help.");
             System.Console.WriteLine();
             System.Console.WriteLine("Example:");
-            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy --code");
+            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy --rename --code");
         }
     }
 }

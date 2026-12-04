@@ -46,11 +46,16 @@ namespace Obsidian.Protection.Common
             }
         }
 
-        private static string ToHex(byte[] bytes)
+        internal static string ToHex(byte[] bytes)
         {
-            char[] chars = new char[bytes.Length * 2];
+            return ToHex(bytes, bytes.Length);
+        }
+
+        internal static string ToHex(byte[] bytes, int length)
+        {
+            char[] chars = new char[length * 2];
             const string hex = "0123456789ABCDEF";
-            for (int i = 0; i < bytes.Length; i++)
+            for (int i = 0; i < length; i++)
             {
                 byte b = bytes[i];
                 chars[i * 2] = hex[b >> 4];
