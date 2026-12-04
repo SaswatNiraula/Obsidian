@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <RootNamespace>Obsidian.Protection</RootNamespace>
+    <AssemblyName>Obsidian.Protection</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="4.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Obsidian.Core\Obsidian.Core.csproj" />
+    <ProjectReference Include="..\Obsidian.Infrastructure\Obsidian.Infrastructure.csproj" />
+    <ProjectReference Include="..\Obsidian.Runtime\Obsidian.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>
