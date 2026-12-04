@@ -9,6 +9,7 @@ namespace Obsidian.Protection.Common
     {
         private const string BuildMvidStateKey = "Obsidian.BuildMvid";
         private const string RuntimeTypesStateKey = "Obsidian.RuntimeTypes";
+        private const string DecoderTypesStateKey = "Obsidian.DecoderTypes";
 
         public static byte[] GetOrCreateBuildMvidBytes(ProtectionContext context)
         {
@@ -42,6 +43,22 @@ namespace Obsidian.Protection.Common
             {
                 set = new HashSet<TypeDef>();
                 context.SetState(RuntimeTypesStateKey, set);
+            }
+
+            return set;
+        }
+
+        public static HashSet<TypeDef> GetOrCreateDecoderTypes(ProtectionContext context)
+        {
+            if (context == null)
+            {
+                throw new ArgumentNullException(nameof(context));
+            }
+
+            if (!context.TryGetState(DecoderTypesStateKey, out HashSet<TypeDef> set))
+            {
+                set = new HashSet<TypeDef>();
+                context.SetState(DecoderTypesStateKey, set);
             }
 
             return set;

@@ -16,7 +16,7 @@ namespace Obsidian.CLI.Console
         {
             PrintBanner();
             System.Console.WriteLine("Usage:");
-            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--overwrite] [--verbose]");
+            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--code] [--overwrite] [--verbose]");
             System.Console.WriteLine("  Obsidian.exe inspect <input> [--verbose]");
             System.Console.WriteLine("  Obsidian.exe help");
             System.Console.WriteLine();
@@ -36,12 +36,14 @@ namespace Obsidian.CLI.Console
             System.Console.WriteLine("  --proxy-coverage <1-100>      Percentage of eligible call sites to proxy.");
             System.Console.WriteLine("  --proxy-no-delegates          Use direct proxies instead of cached delegates.");
             System.Console.WriteLine("  --proxy-exclude <name>        Exclude type or method name from proxy protection.");
+            System.Console.WriteLine("  --code                        Enable PE-section method body encryption.");
+            System.Console.WriteLine("  --code-exclude <name>         Exclude type or method name from code encryption.");
             System.Console.WriteLine("  --overwrite                   Allow overwriting the input file.");
             System.Console.WriteLine("  -v, --verbose                 Show detailed diagnostic messages.");
             System.Console.WriteLine("  -h, --help                    Show help.");
             System.Console.WriteLine();
             System.Console.WriteLine("Example:");
-            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy");
+            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy --code");
         }
     }
 }

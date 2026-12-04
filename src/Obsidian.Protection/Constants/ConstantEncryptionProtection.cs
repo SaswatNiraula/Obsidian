@@ -76,6 +76,7 @@ namespace Obsidian.Protection.Constants
                 keyProgram);
 
             excludedRuntimeTypes.Add(runtime.Type);
+            BuildIdentity.GetOrCreateDecoderTypes(context).Add(runtime.Type);
             _rewriter.RewriteCallSites(analysis.CallSites, payload, runtime);
 
             context.RegisterRuntimeExpectation(runtime.Type.FullName, runtime.GetI4.Name.String);

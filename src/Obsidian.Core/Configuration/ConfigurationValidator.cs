@@ -83,6 +83,11 @@ namespace Obsidian.Core.Configuration
                 config.EnableProtection("constants");
             }
 
+            if (config.Code.Enabled && !config.IsProtectionEnabled("code"))
+            {
+                config.EnableProtection("code");
+            }
+
             return new ConfigurationValidationResult(errors.Count == 0, errors);
         }
     }

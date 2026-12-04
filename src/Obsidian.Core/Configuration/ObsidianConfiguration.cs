@@ -14,6 +14,7 @@ namespace Obsidian.Core.Configuration
         public StringEncryptionOptions StringEncryption { get; } = new StringEncryptionOptions();
         public ProxyProtectionOptions Proxy { get; } = new ProxyProtectionOptions();
         public ConstantEncryptionOptions Constants { get; } = new ConstantEncryptionOptions();
+        public CodeEncryptionOptions Code { get; } = new CodeEncryptionOptions();
 
         public ICollection<string> EnabledProtections => _enabledProtections;
 

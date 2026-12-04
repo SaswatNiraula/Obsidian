@@ -154,7 +154,8 @@ namespace Obsidian.Core.Engine
                 outputPath,
                 context.InputInfo.HasEntryPoint,
                 context.RuntimeExpectations,
-                context.ForbiddenPlaintextStrings);
+                context.ForbiddenPlaintextStrings,
+                context.EncryptedMethodTokens);
 
             if (!validation.IsValid)
             {

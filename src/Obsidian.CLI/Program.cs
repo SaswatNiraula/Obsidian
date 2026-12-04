@@ -2,6 +2,7 @@ using Obsidian.CLI.Commands;
 using Obsidian.CLI.Console;
 using Obsidian.Core.Engine;
 using Obsidian.Core.Pipeline;
+using Obsidian.Protection.Code;
 using Obsidian.Protection.Constants;
 using Obsidian.Protection.Proxy;
 using Obsidian.Protection.Strings;
@@ -47,6 +48,7 @@ namespace Obsidian.CLI
             registry.Register(new ProxyProtection());
             registry.Register(new ConstantEncryptionProtection());
             registry.Register(new StringEncryptionProtection());
+            registry.Register(new CodeEncryptionProtection());
             return registry;
         }
     }

@@ -51,6 +51,18 @@ namespace Obsidian.CLI.Commands
                 config.EnableProtection("constants");
             }
 
+            if (command.EnableCode)
+            {
+                config.Code.Enabled = true;
+                for (int i = 0; i < command.CodeExclusions.Count; i++)
+                {
+                    string exclusion = command.CodeExclusions[i];
+                    config.Code.ExcludedTypes.Add(exclusion);
+                    config.Code.ExcludedMethods.Add(exclusion);
+                }
+                config.EnableProtection("code");
+            }
+
             if (command.EnableProxy)
             {
                 config.Proxy.Enabled = true;

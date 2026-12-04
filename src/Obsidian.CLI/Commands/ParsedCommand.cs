@@ -19,6 +19,8 @@ namespace Obsidian.CLI.Commands
         public bool EnableConstants { get; set; }
         public bool ConstantsIncludeSmall { get; set; }
         public List<string> ConstantExclusions { get; } = new List<string>();
+        public bool EnableCode { get; set; }
+        public List<string> CodeExclusions { get; } = new List<string>();
         public bool EnableProxy { get; set; }
         public int ProxyCoverage { get; set; } = 100;
         public bool ProxyUseDelegates { get; set; } = true;
@@ -121,6 +123,21 @@ namespace Obsidian.CLI.Commands
                         return result;
                     }
                     result.ConstantExclusions.Add(value);
+                }
+                else if (string.Equals(arg, "--code", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    result.EnableCode = true;
+                }
+                else if (string.Equals(arg, "--code-exclude", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    if (!TryReadValue(args, ref i, arg, out string value, out string error))
+                    {
+                        result.Error = error;
+                        return result;
+                    }
+                    result.CodeExclusions.Add(value);
                 }
                 else if (string.Equals(arg, "--proxy", StringComparison.OrdinalIgnoreCase))
                 {

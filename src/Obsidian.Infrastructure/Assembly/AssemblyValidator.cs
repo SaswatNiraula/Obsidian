@@ -35,7 +35,8 @@ namespace Obsidian.Infrastructure.Assembly
             string outputPath,
             bool expectEntryPoint,
             IReadOnlyList<RuntimeMemberExpectation> expectedRuntimeMembers,
-            ISet<string> forbiddenUserStrings)
+            ISet<string> forbiddenUserStrings,
+            ISet<uint> encryptedMethodTokens = null)
         {
             List<string> errors = new List<string>();
             HashSet<string> runtimeTypeNames = new HashSet<string>(StringComparer.Ordinal);
@@ -94,7 +95,7 @@ namespace Obsidian.Infrastructure.Assembly
                         }
                     }
 
-                    ValidateAllMethodBodies(reopened, runtimeTypeNames, forbiddenUserStrings, errors);
+                    ValidateAllMethodBodies(reopened, runtimeTypeNames, forbiddenUserStrings, encryptedMethodTokens, errors);
                 }
             }
             catch (Exception ex)
@@ -109,6 +110,7 @@ namespace Obsidian.Infrastructure.Assembly
             ModuleDefMD module,
             HashSet<string> runtimeTypeNames,
             ISet<string> forbiddenUserStrings,
+            ISet<uint> encryptedMethodTokens,
             List<string> errors)
         {
             foreach (TypeDef type in module.GetTypes())
@@ -117,6 +119,15 @@ namespace Obsidian.Infrastructure.Assembly
 
                 foreach (MethodDef method in type.Methods)
                 {
+                    if (encryptedMethodTokens != null && encryptedMethodTokens.Contains(method.MDToken.Raw))
+                    {
+                        if (method.RVA == 0)
+                        {
+                            errors.Add("Encrypted method has zero RVA: " + method.FullName);
+                        }
+                        continue;
+                    }
+
                     if (!method.HasBody || method.Body == null)
                     {
                         continue;

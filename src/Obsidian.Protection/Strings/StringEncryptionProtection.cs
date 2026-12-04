@@ -59,6 +59,7 @@ namespace Obsidian.Protection.Strings
                 context.Configuration.StringEncryption.CacheDecryptedStrings);
 
             BuildIdentity.GetOrCreateRuntimeTypes(context).Add(injected.Type);
+            BuildIdentity.GetOrCreateDecoderTypes(context).Add(injected.Type);
             _rewriter.RewriteCallSites(analysis.CallSites, payload.EntryKeys, injected.GetMethod);
 
             for (int i = 0; i < analysis.Entries.Count; i++)

@@ -14,6 +14,7 @@ namespace Obsidian.Core.Context
         private readonly List<Action<ModuleWriterOptions>> _writerOptionCallbacks = new List<Action<ModuleWriterOptions>>();
         private readonly List<RuntimeMemberExpectation> _runtimeExpectations = new List<RuntimeMemberExpectation>();
         private readonly HashSet<string> _forbiddenPlaintextStrings = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<uint> _encryptedMethodTokens = new HashSet<uint>();
 
         public ProtectionContext(
             ModuleDefMD module,
@@ -37,6 +38,7 @@ namespace Obsidian.Core.Context
         public IReadOnlyList<Action<ModuleWriterOptions>> WriterOptionCallbacks => _writerOptionCallbacks;
         public IReadOnlyList<RuntimeMemberExpectation> RuntimeExpectations => _runtimeExpectations;
         public ISet<string> ForbiddenPlaintextStrings => _forbiddenPlaintextStrings;
+        public ISet<uint> EncryptedMethodTokens => _encryptedMethodTokens;
 
         public void RegisterWriterCallback(Action<ModuleWriterOptions> callback)
         {
