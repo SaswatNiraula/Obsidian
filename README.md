@@ -22,23 +22,23 @@
 ### 1. Build Obsidian (Release)
 
 ```powershell
-dotnet build C:\Users\Urbangfzero\source\repos\Obsidian\Obsidian.sln -c Release
+dotnet build Obsidian.sln -c Release
 ```
 
 The CLI executable is output to:
 
 ```text
-C:\Users\Urbangfzero\source\repos\Obsidian\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe
+src\Obsidian.CLI\bin\Release\net48\Obsidian.exe
 ```
 
 ### 2. Protect Your Application
 
-Copy Obsidian CLI (or invoke it by full path) and protect any `.NET Framework 4.8` `.exe` or `.dll`:
+Copy Obsidian CLI (or invoke it from the repository root) and protect any `.NET Framework 4.8` `.exe` or `.dll`:
 
 **Full protection (all 5 modules enabled):**
 
 ```powershell
-C:\Users\Urbangfzero\source\repos\Obsidian\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
+.\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
   protect "C:\path\to\YourApp.exe" `
   -o "C:\path\to\YourApp.Protected.exe" `
   --proxy --constants --strings --rename --code --verbose
@@ -47,7 +47,7 @@ C:\Users\Urbangfzero\source\repos\Obsidian\src\Obsidian.CLI\bin\Release\net48\Ob
 **Without `--code` (recommended if you specifically want to inspect the rewritten IL for strings, constants, proxies, and hex names in dnSpy):**
 
 ```powershell
-C:\Users\Urbangfzero\source\repos\Obsidian\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
+.\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
   protect "C:\path\to\YourApp.exe" `
   -o "C:\path\to\YourApp.ILInspect.exe" `
   --proxy --constants --strings --rename `
@@ -94,7 +94,7 @@ Obsidian.exe help
 Launch dnSpy directly on the protected executable (or drag and drop the `.exe` into dnSpy):
 
 ```powershell
-C:\Users\Urbangfzero\Downloads\dnSpy-netframework\dnSpy.exe "C:\path\to\YourApp.Protected.exe"
+dnSpy.exe "C:\path\to\YourApp.Protected.exe"
 ```
 
 > **Tip:** Open **both** the original `.exe` and the protected `.exe` side by side in dnSpy (`File -> Open...`) to compare the metadata tree, decompiled C#/IL, and PE sections.
