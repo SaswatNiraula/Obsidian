@@ -105,6 +105,18 @@ namespace Obsidian.CLI.Commands
                 config.EnableProtection("proxy");
             }
 
+            if (command.EnableVm)
+            {
+                config.VirtualMachine.Enabled = true;
+                for (int i = 0; i < command.VmExclusions.Count; i++)
+                {
+                    string exclusion = command.VmExclusions[i];
+                    config.VirtualMachine.ExcludedTypes.Add(exclusion);
+                    config.VirtualMachine.ExcludedMethods.Add(exclusion);
+                }
+                config.EnableProtection("vm");
+            }
+
             ConsoleDiagnosticSink sink = new ConsoleDiagnosticSink(command.Verbose);
             ProtectionResult result = _engine.Protect(config, sink);
 

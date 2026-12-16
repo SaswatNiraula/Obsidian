@@ -16,7 +16,7 @@ namespace Obsidian.CLI.Console
         {
             PrintBanner();
             System.Console.WriteLine("Usage:");
-            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--rename] [--code] [--overwrite] [--verbose]");
+            System.Console.WriteLine("  Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--vm] [--rename] [--code] [--overwrite] [--verbose]");
             System.Console.WriteLine("  Obsidian.exe inspect <input> [--verbose]");
             System.Console.WriteLine("  Obsidian.exe help");
             System.Console.WriteLine();
@@ -44,12 +44,14 @@ namespace Obsidian.CLI.Console
             System.Console.WriteLine("  --rename-exclude <pattern>    Exclude symbol or wildcard pattern from renaming.");
             System.Console.WriteLine("  --code                        Enable PE-section method body encryption.");
             System.Console.WriteLine("  --code-exclude <name>         Exclude type or method name from code encryption.");
+            System.Console.WriteLine("  --vm                          Enable IL virtualization VM (based on FreeDot by TheHellTower).");
+            System.Console.WriteLine("  --vm-exclude <name>           Exclude type or method name from VM virtualization.");
             System.Console.WriteLine("  --overwrite                   Allow overwriting the input file.");
             System.Console.WriteLine("  -v, --verbose                 Show detailed diagnostic messages.");
             System.Console.WriteLine("  -h, --help                    Show help.");
             System.Console.WriteLine();
             System.Console.WriteLine("Example:");
-            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy --rename --code");
+            System.Console.WriteLine("  Obsidian.exe protect SampleApplication.exe -o SampleApplication.Protected.exe --strings --constants --proxy --vm --rename --code");
         }
     }
 }

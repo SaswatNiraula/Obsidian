@@ -54,7 +54,16 @@ namespace Obsidian.Infrastructure.Assembly
 
             try
             {
-                ModuleCreationOptions options = new ModuleCreationOptions
+                AssemblyResolver resolver = new AssemblyResolver();
+                ModuleContext moduleContext = new ModuleContext(resolver);
+                resolver.DefaultModuleContext = moduleContext;
+                string outputDir = System.IO.Path.GetDirectoryName(outputPath);
+                if (!string.IsNullOrEmpty(outputDir))
+                {
+                    resolver.PreSearchPaths.Add(outputDir);
+                }
+
+                ModuleCreationOptions options = new ModuleCreationOptions(moduleContext)
                 {
                     TryToLoadPdbFromDisk = false
                 };

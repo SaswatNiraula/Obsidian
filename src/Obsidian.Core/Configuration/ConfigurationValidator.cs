@@ -129,6 +129,11 @@ namespace Obsidian.Core.Configuration
                 config.EnableProtection("rename");
             }
 
+            if (config.VirtualMachine.Enabled && !config.IsProtectionEnabled("vm"))
+            {
+                config.EnableProtection("vm");
+            }
+
             return new ConfigurationValidationResult(errors.Count == 0, errors);
         }
     }

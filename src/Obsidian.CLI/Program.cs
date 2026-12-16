@@ -7,6 +7,7 @@ using Obsidian.Protection.Constants;
 using Obsidian.Protection.Proxy;
 using Obsidian.Protection.Renaming;
 using Obsidian.Protection.Strings;
+using Obsidian.Protection.VM;
 
 namespace Obsidian.CLI
 {
@@ -49,6 +50,7 @@ namespace Obsidian.CLI
             registry.Register(new ProxyProtection());
             registry.Register(new ConstantEncryptionProtection());
             registry.Register(new StringEncryptionProtection());
+            registry.Register(new VmProtection());
             registry.Register(new RenamingProtection());
             registry.Register(new CodeEncryptionProtection());
             return registry;

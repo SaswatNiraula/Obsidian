@@ -16,6 +16,7 @@ namespace Obsidian.Core.Configuration
         public ConstantEncryptionOptions Constants { get; } = new ConstantEncryptionOptions();
         public CodeEncryptionOptions Code { get; } = new CodeEncryptionOptions();
         public RenamingOptions Renaming { get; } = new RenamingOptions();
+        public VirtualMachineOptions VirtualMachine { get; } = new VirtualMachineOptions();
 
         public ICollection<string> EnabledProtections => _enabledProtections;
 

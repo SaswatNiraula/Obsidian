@@ -507,8 +507,15 @@ namespace Obsidian.Protection.Renaming
         private static List<KeyValuePair<MemberRef, IMemberDef>> CollectInModuleMemberRefs(ModuleDefMD module)
         {
             List<KeyValuePair<MemberRef, IMemberDef>> list = new List<KeyValuePair<MemberRef, IMemberDef>>();
-            foreach (MemberRef mr in module.GetMemberRefs())
+            HashSet<MemberRef> seen = new HashSet<MemberRef>();
+
+            void TryAdd(MemberRef mr)
             {
+                if (mr == null || !seen.Add(mr))
+                {
+                    return;
+                }
+
                 if (mr.IsMethodRef)
                 {
                     MethodDef md = mr.ResolveMethod();
@@ -526,6 +533,50 @@ namespace Obsidian.Protection.Renaming
                     }
                 }
             }
+
+            foreach (MemberRef mr in module.GetMemberRefs())
+            {
+                TryAdd(mr);
+            }
+
+            foreach (TypeDef type in module.GetTypes())
+            {
+                foreach (MethodDef method in type.Methods)
+                {
+                    if (method.HasOverrides)
+                    {
+                        for (int i = 0; i < method.Overrides.Count; i++)
+                        {
+                            IMethodDefOrRef decl = method.Overrides[i].MethodDeclaration;
+                            TryAdd(decl as MemberRef);
+                            if (decl is MethodSpec msOverride)
+                            {
+                                TryAdd(msOverride.Method as MemberRef);
+                            }
+                        }
+                    }
+
+                    if (!method.HasBody || method.Body == null)
+                    {
+                        continue;
+                    }
+
+                    IList<Instruction> instructions = method.Body.Instructions;
+                    for (int i = 0; i < instructions.Count; i++)
+                    {
+                        object op = instructions[i].Operand;
+                        if (op is MemberRef mr)
+                        {
+                            TryAdd(mr);
+                        }
+                        else if (op is MethodSpec ms)
+                        {
+                            TryAdd(ms.Method as MemberRef);
+                        }
+                    }
+                }
+            }
+
             return list;
         }
 

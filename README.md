@@ -10,6 +10,7 @@
   - `Strings`: Authenticated string encryption with per-build dynamic key derivation.
   - `Constants`: Type-aware integer and IEEE-754 floating-point constant encryption.
   - `Proxy`: Call-site proxy and cached delegate indirection.
+  - `VM`: Stack-based IL virtualization (ported from [FreeDot](https://github.com/TheHellTower/FreeDot) by TheHellTower).
   - `Renaming`: Metadata-aware 8-character uppercase hex (`0123456789ABCDEF`) symbol & WinForms `.resources` renaming.
   - `Code`: Authenticated PE-section method body encryption.
 - `src/Obsidian.Infrastructure`: `dnlib` assembly loading, writing, structural validation, runtime injection, path validation, and cryptographic helpers.
@@ -35,16 +36,16 @@ src\Obsidian.CLI\bin\Release\net48\Obsidian.exe
 
 Copy Obsidian CLI (or invoke it from the repository root) and protect any `.NET Framework 4.8` `.exe` or `.dll`:
 
-**Full protection (all 5 modules enabled):**
+**Full protection (all 6 modules enabled):**
 
 ```powershell
 .\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
   protect "C:\path\to\YourApp.exe" `
   -o "C:\path\to\YourApp.Protected.exe" `
-  --proxy --constants --strings --rename --code --verbose
+  --proxy --constants --strings --vm --rename --code --verbose
 ```
 
-**Without `--code` (recommended if you specifically want to inspect the rewritten IL for strings, constants, proxies, and hex names in dnSpy):**
+**Without `--code` or `--vm` (recommended if you specifically want to inspect the rewritten IL for strings, constants, proxies, and hex names in dnSpy):**
 
 ```powershell
 .\src\Obsidian.CLI\bin\Release\net48\Obsidian.exe `
@@ -59,7 +60,7 @@ Copy Obsidian CLI (or invoke it from the repository root) and protect any `.NET 
 ## CLI Options Reference
 
 ```text
-Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--rename] [--code] [--overwrite] [--verbose]
+Obsidian.exe protect <input> -o <output> [--strings] [--constants] [--proxy] [--vm] [--rename] [--code] [--overwrite] [--verbose]
 Obsidian.exe inspect <input> [--verbose]
 Obsidian.exe help
 ```
@@ -84,6 +85,8 @@ Obsidian.exe help
 | `--rename-exclude <pattern>` | Exclude symbol or wildcard pattern (e.g., `*MyModel*`). |
 | `--code` | Enable PE-section method body encryption. |
 | `--code-exclude <name>` | Exclude type or method name from code encryption. |
+| `--vm` | Enable IL virtualization VM (based on [FreeDot](https://github.com/TheHellTower/FreeDot) by TheHellTower). |
+| `--vm-exclude <name>` | Exclude type or method name from VM virtualization. |
 | `--overwrite` | Allow overwriting the input assembly. |
 | `-v, --verbose` | Show detailed diagnostics and protection metrics. |
 
@@ -175,10 +178,25 @@ IL_0021: ldloc.0
 IL_0022: ret
 ```
 
-### 3. PE-Section Method Body Encryption (`--code`)
+### 3. IL Virtualization (`--vm`)
+
+When `--vm` is enabled, eligible method bodies are replaced with an inlined bytecode interpreter dispatch loop (credited to [TheHellTower / FreeDot](https://github.com/TheHellTower/FreeDot)), adapted with Obsidian's 8-character hex identifiers:
+
+- Each converted method executes from an encoded RVA bytecode program via a randomized variable-length key balanced dispatch tree.
+- Primitive locals/arguments and evaluation stack slots live in a randomized `localloc` memory frame alongside an `object[]` slot table, while calls and references dispatch through `calli` thunk tables.
+- When combined with `--code`, both the interpreter loops and their RVA program tables are further encrypted inside randomized PE sections.
+
+### 4. PE-Section Method Body Encryption (`--code`)
 
 When `--code` is also enabled:
 
 1. Expand **`PE -> Sections`** in dnSpy's Assembly Explorer: you will see randomized extra PE sections (e.g., `P12DLIRG`, `QLE9I9W3`, `6EA9HIFC`) alongside `.text`, `.rsrc`, and `.reloc` holding encrypted method bodies and runtime metadata.
 2. Expand **`<Module> -> .cctor`** in dnSpy: the module constructor invokes the injected native/runtime loader (e.g., `call System.Void EE2523D0::23AE68C7()`) to decrypt method bodies in memory on startup.
 3. Click encrypted application methods in dnSpy: their static `.text` IL bodies have been stripped/replaced with empty stubs, so static decompilation no longer shows the original method logic.
+
+---
+
+## Credits & Acknowledgments
+
+- **[TheHellTower / FreeDot](https://github.com/TheHellTower/FreeDot)** — Virtual Machine (`--vm`) bytecode compiler, inline interpreter loop, `calli` thunk table architecture, and exception runtime ported and adapted for Obsidian.
+- **[dnlib](https://github.com/0xd4d/dnlib)** — .NET metadata and IL manipulation library.

@@ -31,6 +31,8 @@ namespace Obsidian.CLI.Commands
         public int ProxyCoverage { get; set; } = 100;
         public bool ProxyUseDelegates { get; set; } = true;
         public List<string> ProxyExclusions { get; } = new List<string>();
+        public bool EnableVm { get; set; }
+        public List<string> VmExclusions { get; } = new List<string>();
         public bool AllowOverwrite { get; set; }
         public bool Verbose { get; set; }
         public string Error { get; set; }
@@ -228,6 +230,21 @@ namespace Obsidian.CLI.Commands
                         return result;
                     }
                     result.ProxyExclusions.Add(value);
+                }
+                else if (string.Equals(arg, "--vm", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    result.EnableVm = true;
+                }
+                else if (string.Equals(arg, "--vm-exclude", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!RequireProtect(result, arg)) return result;
+                    if (!TryReadValue(args, ref i, arg, out string value, out string error))
+                    {
+                        result.Error = error;
+                        return result;
+                    }
+                    result.VmExclusions.Add(value);
                 }
                 else if (string.Equals(arg, "--overwrite", StringComparison.OrdinalIgnoreCase))
                 {
